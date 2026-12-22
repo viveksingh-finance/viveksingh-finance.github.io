@@ -65,21 +65,72 @@
       background-color: rgba(10, 24, 43, 0.65);
       backdrop-filter: blur(3px);
     }
+    @page {
+      margin: 10mm;
+    }
     @media print {
-      body * { visibility: hidden; }
-      #printable-modal-area, #printable-modal-area * { visibility: visible; }
-      #printable-modal-area {
-        position: absolute;
-        left: 0; top: 0;
-        width: 100%;
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      body.modal-open > :not(#modal-overlay) {
+        display: none !important;
+      }
+      body.modal-open #modal-overlay {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        backdrop-filter: none !important;
+        overflow: visible !important;
+      }
+      body.modal-open #printable-modal-area {
+        position: static !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        height: auto !important;
+        overflow: visible !important;
         box-shadow: none !important;
         border: none !important;
-        max-height: none !important;
-        overflow: visible !important;
+        border-radius: 0 !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-      .no-print { display: none !important; }
+      body.modal-open #modal-body {
+        padding: 0 !important;
+      }
+      body.modal-open #modal-body .space-y-5 > :not([hidden]) ~ :not([hidden]) {
+        margin-top: 0.85rem !important;
+      }
+      body.modal-open #modal-body canvas {
+        max-width: 100% !important;
+      }
+      body.modal-open #modal-body table,
+      body.modal-open #modal-body img,
+      body.modal-open #modal-body .rounded-lg,
+      body.modal-open #modal-body .overflow-x-auto {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      body.modal-open #modal-body img {
+        max-height: 240mm !important;
+        width: auto !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+      }
     }
   </style>
 </head>
@@ -825,6 +876,7 @@
       const overlay = document.getElementById('modal-overlay');
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
+      document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
       lucide.createIcons();
     }
@@ -834,6 +886,7 @@
       const overlay = document.getElementById('modal-overlay');
       overlay.classList.add('hidden');
       overlay.classList.remove('flex');
+      document.body.classList.remove('modal-open');
       document.body.style.overflow = '';
     }
 
