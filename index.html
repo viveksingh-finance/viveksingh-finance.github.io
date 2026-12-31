@@ -207,8 +207,8 @@
               <div class="text-xs text-slate-500 mt-0.5">Audited client turnover</div>
             </div>
             <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
-              <div class="text-xl font-bold text-navy-900 tabular-nums">3 Models</div>
-              <div class="text-xs text-slate-500 mt-0.5">DCF, 3-Stmt &amp; Comps</div>
+              <div class="text-xl font-bold text-navy-900 tabular-nums">4 Projects</div>
+              <div class="text-xs text-slate-500 mt-0.5">Models, Sector &amp; M&amp;A</div>
             </div>
             <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
               <div class="text-xl font-bold text-navy-900 tabular-nums">75%</div>
@@ -229,16 +229,17 @@
         <div>
           <div class="text-xs font-semibold uppercase tracking-wider text-amberacc-600 mb-1">Featured Work</div>
           <h2 class="text-2xl sm:text-3xl font-bold serif-heading text-navy-900">Valuation &amp; Modelling Projects</h2>
-          <p class="text-sm text-slate-500 mt-1">Click any project to inspect its 1-page printable summary, valuation charts, and sensitivity matrix.</p>
+          <p class="text-sm text-slate-500 mt-1">Click any project to inspect its 1-page printable summary, charts, and key takeaways.</p>
         </div>
-        <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1 self-start no-print">
-          <button data-filter="all" onclick="filterProjects('all')" class="proj-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-navy-900 text-white transition-colors cursor-pointer">All (3)</button>
+        <div class="flex flex-wrap items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1 self-start no-print">
+          <button data-filter="all" onclick="filterProjects('all')" class="proj-filter px-3 py-1.5 rounded-md text-xs font-semibold bg-navy-900 text-white transition-colors cursor-pointer">All (4)</button>
           <button data-filter="dcf" onclick="filterProjects('dcf')" class="proj-filter px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-navy-900 transition-colors cursor-pointer">DCF &amp; Comps</button>
           <button data-filter="3stmt" onclick="filterProjects('3stmt')" class="proj-filter px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-navy-900 transition-colors cursor-pointer">3-Statement</button>
+          <button data-filter="industry" onclick="filterProjects('industry')" class="proj-filter px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-navy-900 transition-colors cursor-pointer">Sector &amp; M&amp;A</button>
         </div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- PROJECT 1: ULTRATECH CEMENT -->
         <article data-category="dcf" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col card-hover">
@@ -383,6 +384,56 @@
 
             <div class="mt-auto pt-3 border-t border-slate-100 flex items-center gap-2 no-print">
               <button onclick="openProjectModal('bofa')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition-colors cursor-pointer">
+                <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
+                View PDF Summary
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: INDIAN PHARMA INDUSTRY OVERVIEW 2026 & M&A DEAL SNAPSHOT -->
+        <article data-category="industry" class="project-card bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col card-hover">
+          <div class="p-5 border-b border-slate-100 bg-gradient-to-b from-navy-50/70 to-white">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2 py-0.5 rounded bg-navy-900 text-white text-[11px] font-semibold tracking-wide">SECTOR &amp; M&amp;A</span>
+              <span class="px-2 py-0.5 rounded bg-amberacc-50 text-amberacc-700 border border-amberacc-100 text-[11px] font-semibold">2030P: $130B</span>
+            </div>
+            <h3 class="text-lg font-bold serif-heading text-navy-900">Indian Pharma Industry: 2026 Overview</h3>
+            <p class="text-xs text-slate-500 mt-0.5">IBEF Sector Deck &amp; Sun Pharma &times; Organon ($11.75B) &bull; 30 Dec 2026</p>
+          </div>
+
+          <div class="p-5 flex-1 flex flex-col gap-4">
+            <div class="h-44 w-full bg-slate-50 rounded-lg border border-slate-100 p-2">
+              <canvas id="chart-pharma-card"></canvas>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2 rounded bg-slate-50 border border-slate-100">
+                <div class="text-[10px] uppercase text-slate-500 font-medium">FY26 Market</div>
+                <div class="text-sm font-bold text-navy-900 tabular-nums">$60.3B</div>
+              </div>
+              <div class="p-2 rounded bg-slate-50 border border-slate-100">
+                <div class="text-[10px] uppercase text-slate-500 font-medium">FY26 Exports</div>
+                <div class="text-sm font-bold text-navy-900 tabular-nums">$31.11B</div>
+              </div>
+              <div class="p-2 rounded bg-amberacc-50 border border-amberacc-100">
+                <div class="text-[10px] uppercase text-amberacc-700 font-medium">Buyout EV</div>
+                <div class="text-sm font-bold text-amberacc-700 tabular-nums">$11.75B</div>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <p><strong class="text-slate-800">Objective &amp; Method:</strong> 9-page sector overview examining India’s shift from volume-led generics to specialty leadership, combining IBEF (Aug 2026) data, R&amp;D spend, policy catalysts, and the Sun Pharma &times; Organon buyout.</p>
+              <p><strong class="text-slate-800">Scale &amp; Structure:</strong> 3rd largest by volume (14th by value), supplying ~20% of global generics; domestic sales hit ₹2.46 lakh Cr (+8.8% YoY), while formulations drove 75% of FY25 exports.</p>
+              <ul class="list-disc pl-4 space-y-1 text-slate-600">
+                <li>Exports reached <strong>$31.11B</strong> across 200+ countries in FY26; Q1 FY27 hit <strong>$8.10B (+6.8% YoY)</strong>, led by NAFTA (38.66%).</li>
+                <li>Patent cliff (<strong>$10B</strong> opportunity by 2029), PLI (<strong>₹15,000 Cr</strong>), and Biopharma SHAKTI (<strong>₹10,000 Cr</strong>) fuel specialty scale.</li>
+                <li><strong>Sun Pharma &times; Organon:</strong> $11.75B EV all-cash buyout (~6&times; EV/EBITDA) builds a ~$12.4B platform in 140+ countries.</li>
+              </ul>
+            </div>
+
+            <div class="mt-auto pt-3 border-t border-slate-100 flex items-center gap-2 no-print">
+              <button onclick="openProjectModal('pharma')" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold transition-colors cursor-pointer">
                 <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>
                 View PDF Summary
               </button>
@@ -721,7 +772,7 @@
   <footer class="border-t border-slate-200 bg-white mt-8 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
       <div>
-        <p><strong>Educational Disclaimer:</strong> Valuation models (including UltraTech Cement and BofA simulation) are prepared strictly for educational and portfolio review purposes and do not constitute investment advice.</p>
+        <p><strong>Educational Disclaimer:</strong> Valuation models and sector decks (including UltraTech Cement, BofA simulation, and Indian Pharma overview) are prepared strictly for educational and portfolio review purposes and do not constitute investment advice.</p>
         <p class="mt-1">&copy; 2026 Vivek Kumar Singh &bull; All articleship details anonymised.</p>
       </div>
     </div>
@@ -850,6 +901,32 @@
           scales: {
             x: { ticks: { font: { size: 9 } }, grid: { display: false } },
             y: { ticks: { font: { size: 9 }, callback: v => '$' + v + 'B' }, grid: { color: '#e2e8f0' } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chart-pharma-card'), {
+        type: 'bar',
+        data: {
+          labels: ['2021', '2023', '2025', '2026', '2030P'],
+          datasets: [{
+            label: 'Market Size (US$B)',
+            data: [42.0, 49.8, 57.6, 60.3, 130.0],
+            backgroundColor: ['#475569', '#334155', '#1e3a5f', '#0f243e', '#d97706'],
+            borderRadius: 4,
+            barThickness: 28
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => '$' + ctx.parsed.y.toFixed(1) + 'B' } }
+          },
+          scales: {
+            x: { ticks: { font: { size: 9 }, color: '#475569' }, grid: { display: false } },
+            y: { max: 145, ticks: { font: { size: 9 }, callback: v => '$' + v + 'B' }, grid: { color: '#e2e8f0' } }
           }
         }
       });
@@ -1205,6 +1282,134 @@
               maintainAspectRatio: false,
               plugins: { legend: { position: 'bottom', labels: { font: { size: 10 } } } },
               scales: { y: { ticks: { callback: v => '$' + v + 'B' } } }
+            }
+          });
+        }, 60);
+      }
+
+      if (key === 'pharma') {
+        const exportShares = [
+          { region: 'NAFTA', pct: 38.66, color: 'bg-navy-900' },
+          { region: 'Europe', pct: 17.94, color: 'bg-navy-700' },
+          { region: 'Africa', pct: 16.72, color: 'bg-slate-600' },
+          { region: 'Others', pct: 8.85, color: 'bg-slate-500' },
+          { region: 'LAC', pct: 7.22, color: 'bg-amberacc-600' },
+          { region: 'ASEAN', pct: 6.32, color: 'bg-amberacc-500' },
+          { region: 'WANA', pct: 4.29, color: 'bg-slate-400' }
+        ];
+        const exportRowsHtml = exportShares.map(d => `
+          <div class="flex items-center gap-2 text-[11px]">
+            <div class="w-14 font-medium text-slate-700 shrink-0">${d.region}</div>
+            <div class="flex-1 bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div class="${d.color} h-full rounded-full" style="width:${(d.pct / 42 * 100).toFixed(1)}%"></div>
+            </div>
+            <div class="w-12 text-right font-semibold text-navy-900 tabular-nums shrink-0">${d.pct.toFixed(2)}%</div>
+          </div>
+        `).join('');
+
+        showModal('1-Page Sector & M&A Summary — Indian Pharma Industry 2026', `
+          <div class="space-y-5">
+            <div class="bg-navy-900 text-white rounded-lg p-5 border-b-4 border-amberacc-500">
+              <div class="text-[11px] uppercase tracking-wider text-amberacc-100 font-semibold">Sector Overview &amp; M&amp;A Deal Snapshot &bull; Prepared 30 Dec 2026</div>
+              <h2 class="text-2xl font-bold serif-heading mt-1">Indian Pharma Industry: 2026 Overview</h2>
+              <p class="text-xs text-slate-300 mt-1">From Volume-Led Generics to Specialty Leadership | Market Size, Exports, R&amp;D, Policy Catalysts &amp; Sun Pharma &times; Organon</p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-[10px] uppercase text-slate-500 font-semibold">2030P Market Size</div>
+                <div class="text-xl font-bold text-navy-900 tabular-nums mt-0.5">$130.0B</div>
+                <div class="text-[10px] text-slate-500">2.1&times; from $60.3B (2026)</div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-[10px] uppercase text-slate-500 font-semibold">FY26 Exports</div>
+                <div class="text-xl font-bold text-navy-900 tabular-nums mt-0.5">$31.11B</div>
+                <div class="text-[10px] text-slate-500">200+ countries (₹2.74L Cr)</div>
+              </div>
+              <div class="p-3 rounded-lg bg-navy-50 border border-navy-100">
+                <div class="text-[10px] uppercase text-navy-700 font-semibold">Sun R&amp;D (Q1 FY27)</div>
+                <div class="text-xl font-bold text-navy-900 tabular-nums mt-0.5">$87.58M</div>
+                <div class="text-[10px] text-navy-700">+38% vs Lupin ($63.55M)</div>
+              </div>
+              <div class="p-3 rounded-lg bg-amberacc-50 border border-amberacc-100">
+                <div class="text-[10px] uppercase text-amberacc-700 font-semibold">Organon Buyout EV</div>
+                <div class="text-xl font-bold text-amberacc-700 tabular-nums mt-0.5">$11.75B</div>
+                <div class="text-[10px] text-amberacc-600">~6&times; EV/EBITDA &bull; 11 Dec 2026</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Top Indian Pharma R&amp;D Spenders (Q1 FY27, US$M)</h3>
+                <div class="h-48 bg-slate-50 rounded-lg border border-slate-200 p-2">
+                  <canvas id="modal-chart-canvas"></canvas>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1.5">Industry R&amp;D projected at ₹17,000 Cr ($2B) by FY28 (FY27 avg: ₹94.97/US$).</p>
+              </div>
+              <div>
+                <h3 class="text-xs font-bold uppercase tracking-wider text-navy-900 mb-2">Export Destinations Share (Q1 FY27: $8.10B, +6.8% YoY)</h3>
+                <div class="bg-slate-50 rounded-lg border border-slate-200 p-3.5 space-y-2.5">
+                  ${exportRowsHtml}
+                </div>
+                <p class="text-[10px] text-slate-500 mt-1.5">10-year export trajectory expanded from $16.9B (FY16) to $31.1B (FY26).</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-2">
+                <div class="font-bold text-navy-900">Industry Structure, Catalysts &amp; Emerging Segments</div>
+                <ul class="list-disc pl-4 space-y-1 text-slate-600 leading-relaxed">
+                  <li><strong>Market Mix:</strong> APIs/Bulk Drugs hold ~35% share; Formulations drove 75% of FY25 exports (₹1.96 lakh Cr). Domestic sales: ₹2.46 lakh Cr (+8.8% YoY).</li>
+                  <li><strong>Patent Cliff (to 2029):</strong> US$ 10B (₹85,690 Cr) opportunity across 15 blockbusters ($112B originator pool, 2023–2029).</li>
+                  <li><strong>Policy Tailwinds:</strong> PLI Scheme ₹15,000 Cr (₹42,694.89 Cr committed); Biopharma SHAKTI ₹10,000 Cr (3 new NIPERs, 1,000+ trial sites).</li>
+                  <li><strong>Emerging Growth:</strong> CRDMO $14B (set to double by 2028); OTC ₹98,000 Cr by 2030P (from ₹47,000 Cr); Bioeconomy $300B by 2030P.</li>
+                </ul>
+              </div>
+
+              <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="font-bold text-navy-900 mb-2">M&amp;A Deal Snapshot: Sun Pharma &times; Organon</div>
+                <div class="space-y-1.5 tabular-nums text-[11px] text-slate-700">
+                  <div class="flex justify-between gap-2 border-b border-slate-200 pb-1"><span class="text-slate-500">EV / Equity / Offer</span><span class="font-semibold text-right">$11.75B / ~$3.99B / $14.00/sh cash</span></div>
+                  <div class="flex justify-between gap-2 border-b border-slate-200 pb-1"><span class="text-slate-500">Combined Scale</span><span class="font-semibold text-right">~$12.4B Rev &bull; 140+ countries</span></div>
+                  <div class="flex justify-between gap-2 border-b border-slate-200 pb-1"><span class="text-slate-500">Multiple &amp; Leverage</span><span class="font-semibold text-right">~6&times; EV/EBITDA &bull; 2.3&times; Net Debt/EBITDA</span></div>
+                  <div class="flex justify-between gap-2 border-b border-slate-200 pb-1"><span class="text-slate-500">Funding Structure</span><span class="font-semibold text-right">~$2.25B cash + ~$9.5B debt</span></div>
+                  <div class="flex justify-between gap-2 border-b border-slate-200 pb-1"><span class="text-slate-500">Geographic Shift</span><span class="font-semibold text-right">US 31%&rarr;27% | India 33%&rarr;17% | EM 18%&rarr;29%</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-slate-500">Key Deal Risks</span><span class="font-semibold text-right">Integration, synergies &amp; interest cost</span></div>
+                </div>
+                <p class="text-[10px] text-slate-500 mt-2">Completed 11 Dec 2026. Banks: Citigroup, JPMorgan, MUFG. Adds #2 global Contraceptives, #3 Fertility &amp; Top 7 Biosimilars (24,000 commercial team).</p>
+              </div>
+            </div>
+
+            <div class="text-[10px] text-slate-400 border-t border-slate-100 pt-2">
+              Educational &amp; informational purposes only &bull; Not investment advice. Sources: IBEF Pharmaceuticals Report (Aug 2026), Sun Pharma &amp; Organon Joint Press Release (27 Apr 2026), SEBI Reg. 30 Exchange Filing (27 Apr 2026).
+            </div>
+          </div>
+        `, true);
+
+        setTimeout(() => {
+          modalChartInstance = new Chart(document.getElementById('modal-chart-canvas'), {
+            type: 'bar',
+            data: {
+              labels: ['Sun Pharma', 'Lupin', "Dr. Reddy's", 'Cipla', 'Aurobindo', 'Torrent', 'Wockhardt'],
+              datasets: [{
+                label: 'Q1 FY27 R&D Spend (US$M)',
+                data: [87.58, 63.55, 61.47, 50.83, 35.56, 17.99, 3.56],
+                backgroundColor: ['#d97706', '#0f243e', '#1e3a5f', '#334155', '#475569', '#64748b', '#94a3b8'],
+                borderRadius: 3
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: {
+                legend: { display: false },
+                tooltip: { callbacks: { label: c => '$' + c.parsed.x.toFixed(2) + 'M' } }
+              },
+              scales: {
+                x: { max: 100, ticks: { font: { size: 9 }, callback: v => '$' + v + 'M' }, grid: { color: '#e2e8f0' } },
+                y: { ticks: { font: { size: 9 } }, grid: { display: false } }
+              }
             }
           });
         }, 60);
